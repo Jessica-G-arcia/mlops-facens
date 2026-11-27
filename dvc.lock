@@ -64,6 +64,8 @@ stages:
       size: 2578
     params:
       params.yaml:
+        mlflow:
+          experiment: bike-demand-pipeline
         train:
           learning_rate: 0.1
           max_iter: 300
@@ -72,7 +74,7 @@ stages:
     outs:
     - path: models
       hash: md5
-      md5: 2b51ee1ca83d995321846c60f710c7c4.dir
+      md5: 4638888964ed49a77b67304d062f6135.dir
       size: 548713
       nfiles: 2
   evaluate:
@@ -80,12 +82,12 @@ stages:
     deps:
     - path: data/split/test.csv
       hash: md5
-      md5: b2bbb56e51d7b32b837410d10a5d2c0d
-      size: 36602
+      md5: 61194dbf3e988fed8cb6219dc7756c04
+      size: 36709
     - path: models/model.joblib
       hash: md5
-      md5: a196a201670cf578ca53df4d3c54f61c
-      size: 553416
+      md5: 0e7b1be889cda223e0cbc6e1a0124983
+      size: 548608
     - path: src/bike.py
       hash: md5
       md5: c2d8efdd8a57a65e92810794ba981855
@@ -97,19 +99,19 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 3a647a2ec3d20d2efbcfa97b401a3f8d
-      size: 87
+      md5: f9a466333f7911f677ddf6dfc64e1bfc
+      size: 86
   plot:
     cmd: python src/plot.py
     deps:
     - path: data/split/test.csv
       hash: md5
-      md5: b2bbb56e51d7b32b837410d10a5d2c0d
-      size: 36602
+      md5: 61194dbf3e988fed8cb6219dc7756c04
+      size: 36709
     - path: models/model.joblib
       hash: md5
-      md5: a196a201670cf578ca53df4d3c54f61c
-      size: 553416
+      md5: 0e7b1be889cda223e0cbc6e1a0124983
+      size: 548608
     - path: src/plot.py
       hash: md5
       md5: 687a520f301d4c62b7557831af2c1d03
@@ -117,5 +119,5 @@ stages:
     outs:
     - path: reports/previsto_vs_real.png
       hash: md5
-      md5: 73b01217af31740e8b510a4ed090c3c7
-      size: 147965
+      md5: 53eac169d47f1927cffda77e557cd3a3
+      size: 144466
