@@ -41,7 +41,7 @@ class Previsao(BaseModel):
 
 class Lote(BaseModel):
     # TODO: a lista precisa ter de 1 a 168 horas (uma semana): use min_length e max_length no Field
-    horas: list[Hora] = Field(min_lenght=1,max_lenght=168, description="de 1 a 168 horas (uma semana)")
+    horas: list[Hora] = Field(min_length=1,max_length=168, description="de 1 a 168 horas (uma semana)")
 
 
 class PrevisaoLote(BaseModel):
